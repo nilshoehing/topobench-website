@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TopoBench</title>
+    <meta
+      name="description"
+      content="TopoBench is a benchmark for evaluating how well LLMs reason over hard topological grid puzzles."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">Paper Companion</p>
+        <div class="header-line"></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="hero-kicker">Benchmarking LLMs on hard topological reasoning</p>
+            <h1 id="site-title">TopoBench</h1>
+            <p id="site-tagline" class="hero-tagline"></p>
+            <div id="summary" class="hero-summary"></div>
+            <div id="hero-links" class="hero-links"></div>
+          </div>
+
+          <aside class="hero-panel hero-panel-feature">
+            <p class="panel-label">Difficulty Cliff</p>
+            <div class="difficulty-cliff">
+              <div class="difficulty-meter easy">
+                <div class="meter-head">
+                  <span>Easy</span>
+                  <strong>0.58</strong>
+                </div>
+                <div class="meter-track"><span style="width: 58%"></span></div>
+              </div>
+              <div class="difficulty-meter medium">
+                <div class="meter-head">
+                  <span>Medium</span>
+                  <strong>0.38</strong>
+                </div>
+                <div class="meter-track"><span style="width: 38%"></span></div>
+              </div>
+              <div class="difficulty-meter hard">
+                <div class="meter-head">
+                  <span>Hard</span>
+                  <strong>0.15</strong>
+                </div>
+                <div class="meter-track"><span style="width: 15%"></span></div>
+              </div>
+            </div>
+            <p class="panel-copy">
+              Average accuracy across the frontier trio falls from 0.58 on easy puzzles to 0.15 on hard puzzles.
+            </p>
+          </aside>
+        </section>
+
+        <section class="figure-section">
+          <div class="section-heading">
+            <p class="section-kicker">Benchmark Overview</p>
+            <h2>Six puzzle families with unique topological and geometric constraints</h2>
+          </div>
+
+          <figure class="feature-figure">
+            <img
+              src="./assets/topobench-families.png"
+              alt="Six TopoBench puzzle families arranged by the global spatial constraints they test."
+            />
+            <figcaption>
+              TopoBench covers connectivity, loop closure, symmetry, reflection, and contiguity across six puzzle
+              families and three difficulty tiers.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <p class="section-kicker">Benchmark Design</p>
+            <h2>How the benchmark is built</h2>
+            <p class="section-body">
+              TopoBench is designed to test whether language models can preserve global spatial constraints over
+              multiple reasoning steps without falling back on external tools or code execution.
+            </p>
+          </div>
+
+          <div class="stats-band">
+            <article>
+              <span class="stats-value">900</span>
+              <span class="stats-label">total puzzle instances</span>
+            </article>
+            <article>
+              <span class="stats-value">6 × 3</span>
+              <span class="stats-label">families and difficulty tiers</span>
+            </article>
+            <article>
+              <span class="stats-value">50</span>
+              <span class="stats-label">instances per family-tier split</span>
+            </article>
+            <article>
+              <span class="stats-value">100k</span>
+              <span class="stats-label">max output tokens for extended reasoning</span>
+            </article>
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <p class="panel-copy">
+                Difficulty scales along two axes at once: board size and the generator’s internal difficulty dial. That
+                means harder tiers demand deeper reasoning, not just larger grids.
+              </p>
+            </div>
+            <div>
+              <p class="panel-copy">
+                Every puzzle family has its own verifier, and model outputs are parsed into structured solutions and
+                checked against the complete constraint set with no partial credit. Evaluation is pass@1 throughout.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-section">
+          <div class="section-heading">
+            <p class="section-kicker">Main Results</p>
+            <h2>Verifier-checked accuracy across models and puzzle families</h2>
+            <p class="section-body">
+              Frontier models form a clear top tier, but performance collapses on hard puzzles and several families
+              remain close to unsolved.
+            </p>
+          </div>
+
+          <div class="results-card">
+            <div class="results-meta">
+              <p class="results-title">Combined Accuracy Table</p>
+              <p class="results-note">
+                Rows with all-zero accuracy are omitted, matching the compact presentation in the paper.
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table id="results-table" class="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">FlowFree</th>
+                    <th scope="col">Bridges</th>
+                    <th scope="col">Loopy</th>
+                    <th scope="col">Galaxies</th>
+                    <th scope="col">Undead</th>
+                    <th scope="col">Pattern</th>
+                    <th scope="col">Avg</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <p class="section-kicker">Failure Diagnosis</p>
+            <h2>Why the models fail</h2>
+            <p class="section-body">
+              The paper combines observational trace analysis with causal interventions to separate frequent behaviors
+              from truly damaging ones.
+            </p>
+          </div>
+
+          <div class="two-column-grid">
+            <article class="content-card">
+              <p class="panel-label">Observational analysis</p>
+              <p class="panel-copy">
+                The authors label 750 reasoning traces from DeepSeek V3.2 with an error taxonomy using an
+                LLM-as-a-judge pipeline, then focus analysis on the incorrect traces.
+              </p>
+              <div class="issue-stack">
+                <span>Explicit surrender</span>
+                <span>Repeated reasoning</span>
+                <span>Representation drift</span>
+                <span>State-tracking failure</span>
+              </div>
+            </article>
+            <article class="content-card">
+              <p class="panel-label">Causal finding</p>
+              <p class="panel-copy">
+                Frequency is a poor proxy for importance. Constraint forgetting appears rarely in traces, but produces
+                one of the largest downstream accuracy drops when injected into partial gold solutions.
+              </p>
+              <div class="issue-stack">
+                <span>Premature commitment</span>
+                <span>Constraint forgetting</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <p class="section-kicker">Format Intervention</p>
+            <h2>Input format intervention</h2>
+            <p class="section-body">
+              We test whether part of the benchmark difficulty comes from how grid structure gets flattened into tokens
+              before any reasoning begins.
+            </p>
+          </div>
+
+          <div class="stats-band">
+            <article>
+              <span class="stats-value">ASCII</span>
+              <span class="stats-label">default text grid with ragged token boundaries</span>
+            </article>
+            <article>
+              <span class="stats-value">IntFormat</span>
+              <span class="stats-label">comma-separated integers with cell-aligned tokenization</span>
+            </article>
+            <article>
+              <span class="stats-value">JSON</span>
+              <span class="stats-label">2D structured lists that preserve explicit boundaries</span>
+            </article>
+            <article>
+              <span class="stats-value">ASCII + Image</span>
+              <span class="stats-label">multimodal input that adds a rendered puzzle image</span>
+            </article>
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <p class="panel-copy">
+                Under standard tokenization, ASCII rows do not line up cleanly with cells. Tokens often straddle cell
+                boundaries, which makes it harder for a model to reconstruct the board consistently from a flat token
+                stream.
+              </p>
+            </div>
+            <div>
+              <p class="panel-copy">
+                IntFormat and IntFormat-JSON use more tokens overall, but they preserve regular cell alignment. That
+                trades a larger prompt for a cleaner spatial representation.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <p class="section-kicker">Tool-Augmented Reasoning</p>
+            <h2>Tool-augmented reasoning on hard Bridges</h2>
+            <p class="section-body">
+              To test whether the real problem is parsing the initial board or maintaining constraints during
+              multi-step reasoning, the paper gives DeepSeek V3.2 an external state interface on hard Bridges only.
+            </p>
+          </div>
+
+          <div class="stats-band">
+            <article>
+              <span class="stats-value">40%</span>
+              <span class="stats-label">baseline accuracy with no tools</span>
+            </article>
+            <article>
+              <span class="stats-value">46%</span>
+              <span class="stats-label">structured-only tools</span>
+            </article>
+            <article>
+              <span class="stats-value">42%</span>
+              <span class="stats-label">structured tools plus render_board</span>
+            </article>
+            <article>
+              <span class="stats-value">50%</span>
+              <span class="stats-label">full structured query suite</span>
+            </article>
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <p class="panel-copy">
+                The tools do not solve the puzzle. They expose the board state through `make_move`, `state_summary`,
+                `neighbors`, and `components`, and optionally through a rendered ASCII board.
+              </p>
+            </div>
+            <div>
+              <p class="panel-copy">
+                Structured-only tools remove board-validity errors entirely and raise accuracy, which shows that better
+                access to the right intermediate state is already enough to recover meaningful performance.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <p class="footer-title">TopoBench</p>
+          <p id="footer-description" class="footer-copy"></p>
+        </div>
+        <div>
+          <p class="footer-title">Authors</p>
+          <p id="authors" class="footer-copy"></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

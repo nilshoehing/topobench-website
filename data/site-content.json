@@ -1,0 +1,21 @@
+{
+  "title": "TopoBench",
+  "tagline": "A benchmark for measuring how well large language models solve topology-heavy grid puzzles that require maintaining global spatial constraints.",
+  "summary": [
+    "TopoBench evaluates six puzzle families across three difficulty tiers to test reasoning over connectivity, loop closure, symmetry, reflection, and contiguity. Even the strongest frontier models degrade sharply as puzzle difficulty rises.",
+    "Beyond benchmark scores, the project studies why models fail. The paper combines error taxonomy analysis with targeted interventions and finds that the main bottleneck is extracting and preserving structured spatial constraints, not simply generating longer reasoning traces."
+  ],
+  "paperUrl": "https://arxiv.org/abs/2603.12133",
+  "codeUrl": "",
+  "footerDescription": "TopoBench is a benchmark for evaluating whether large language models can maintain global spatial constraints while solving topology-focused grid puzzles. The project pairs benchmark evaluation with intervention-based analysis to separate reasoning failures from representation bottlenecks.",
+  "authors": [
+    "Mayug Maniparambil",
+    "Nils Hoehing",
+    "Janak Kapuriya",
+    "Arjun Karuvally",
+    "Ellen Rushe",
+    "Anthony Ventresque",
+    "Noel O'Connor",
+    "Fergal Reid"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "rows": [
+    {
+      "difficulty": "Easy",
+      "model": "DeepSeek V3.2",
+      "flowFree": 0.62,
+      "bridges": 0.92,
+      "loopy": 0.0,
+      "galaxies": 0.04,
+      "undead": 0.76,
+      "pattern": 0.78,
+      "avg": 0.52
+    },
+    {
+      "difficulty": "Easy",
+      "model": "Gemini 3 Flash",
+      "flowFree": 0.72,
+      "bridges": 0.86,
+      "loopy": 0.0,
+      "galaxies": 0.16,
+      "undead": 0.78,
+      "pattern": 0.9,
+      "avg": 0.57
+    },
+    {
+      "difficulty": "Easy",
+      "model": "GLM-4.7 Flash",
+      "flowFree": 0.02,
+      "bridges": 0.0,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.0,
+      "avg": 0.0
+    },
+    {
+      "difficulty": "Easy",
+      "model": "GPT-5 Mini",
+      "flowFree": 0.66,
+      "bridges": 0.9,
+      "loopy": 0.0,
+      "galaxies": 0.58,
+      "undead": 0.88,
+      "pattern": 0.92,
+      "avg": 0.66
+    },
+    {
+      "difficulty": "Easy",
+      "model": "GPT OSS 20B",
+      "flowFree": 0.08,
+      "bridges": 0.18,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.02,
+      "avg": 0.05
+    },
+    {
+      "difficulty": "Easy",
+      "model": "Mercury",
+      "flowFree": 0.15,
+      "bridges": 0.15,
+      "loopy": null,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.0,
+      "avg": 0.06
+    },
+    {
+      "difficulty": "Easy",
+      "model": "OLMo 3.1 32B",
+      "flowFree": 0.24,
+      "bridges": 0.08,
+      "loopy": 0.02,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.08,
+      "avg": 0.07
+    },
+    {
+      "difficulty": "Easy",
+      "model": "Qwen3-32B",
+      "flowFree": 0.18,
+      "bridges": 0.06,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.02,
+      "pattern": 0.16,
+      "avg": 0.07
+    },
+    {
+      "difficulty": "Medium",
+      "model": "DeepSeek V3.2",
+      "flowFree": 0.18,
+      "bridges": 0.82,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.46,
+      "pattern": 0.64,
+      "avg": 0.35
+    },
+    {
+      "difficulty": "Medium",
+      "model": "Gemini 3 Flash",
+      "flowFree": 0.54,
+      "bridges": 0.66,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.1,
+      "pattern": 0.78,
+      "avg": 0.35
+    },
+    {
+      "difficulty": "Medium",
+      "model": "GPT-5 Mini",
+      "flowFree": 0.22,
+      "bridges": 0.72,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.8,
+      "pattern": 0.9,
+      "avg": 0.44
+    },
+    {
+      "difficulty": "Medium",
+      "model": "GPT OSS 20B",
+      "flowFree": 0.0,
+      "bridges": 0.02,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.0,
+      "avg": 0.0
+    },
+    {
+      "difficulty": "Medium",
+      "model": "OLMo 3.1 32B",
+      "flowFree": 0.0,
+      "bridges": 0.0,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.04,
+      "avg": 0.01
+    },
+    {
+      "difficulty": "Hard",
+      "model": "DeepSeek V3.2",
+      "flowFree": 0.0,
+      "bridges": 0.16,
+      "loopy": 0.0,
+      "galaxies": 0.0,
+      "undead": 0.1,
+      "pattern": 0.08,
+      "avg": 0.06
+    },
+    {
+      "difficulty": "Hard",
+      "model": "Gemini 3 Flash",
+      "flowFree": 0.02,
+      "bridges": 0.22,
+      "loopy": null,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.3,
+      "avg": 0.11
+    },
+    {
+      "difficulty": "Hard",
+      "model": "GPT-5 Mini",
+      "flowFree": 0.02,
+      "bridges": 0.44,
+      "loopy": null,
+      "galaxies": 0.0,
+      "undead": 0.5,
+      "pattern": 0.43,
+      "avg": 0.28
+    },
+    {
+      "difficulty": "Hard",
+      "model": "OLMo 3.1 32B",
+      "flowFree": 0.0,
+      "bridges": 0.0,
+      "loopy": null,
+      "galaxies": 0.0,
+      "undead": 0.0,
+      "pattern": 0.04,
+      "avg": 0.01
+    }
+  ]
+}
